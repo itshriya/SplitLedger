@@ -3,8 +3,14 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
+from app.routers.auth import router as auth_router
 
-app = FastAPI(title="SplitLedger API", version="0.1.0")
+app = FastAPI(
+    title="SplitLedger API",
+    version="0.1.0",
+)
+
+app.include_router(auth_router)
 
 
 @app.get("/health", tags=["System"])

@@ -1,5 +1,24 @@
+# Core API & Server
 fastapi[standard]>=0.115.0
+
+# Database & Migrations (Stage 1)
 sqlalchemy[asyncio]>=2.0.36
 asyncpg>=0.30.0
 alembic>=1.14.0
 pydantic-settings>=2.7.0
+
+# Auth & Security (Stage 2)
+pwdlib[argon2]>=0.2.1
+pyjwt>=2.10.0
+pydantic[email]>=2.10.0
+httpx>=0.28.0                # Used for Google OAuth2 & outgoing webhooks
+
+# Receipts & Media (Stage 5)
+imagekitio>=4.0.0
+
+# Payments / UPI QR (Stage 6)
+qrcode[pil]>=8.0
+
+# Testing (Stage 7)
+pytest>=8.3.0
+pytest-asyncio>=0.25.0
