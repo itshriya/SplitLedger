@@ -5,12 +5,17 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.routers.auth import router as auth_router
 
+from app.routers.auth import router as auth_router
+from app.routers.groups import router as groups_router
+
 app = FastAPI(
     title="SplitLedger API",
     version="0.1.0",
 )
 
 app.include_router(auth_router)
+app.include_router(auth_router)
+app.include_router(groups_router)
 
 
 @app.get("/health", tags=["System"])
