@@ -7,6 +7,7 @@ from app.routers.auth import router as auth_router
 
 from app.routers.auth import router as auth_router
 from app.routers.groups import router as groups_router
+from app.routers.expenses import router as expenses_router
 
 app = FastAPI(
     title="SplitLedger API",
@@ -14,9 +15,8 @@ app = FastAPI(
 )
 
 app.include_router(auth_router)
-app.include_router(auth_router)
 app.include_router(groups_router)
-
+app.include_router(expenses_router)
 
 @app.get("/health", tags=["System"])
 async def health_check():
