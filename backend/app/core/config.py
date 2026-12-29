@@ -7,7 +7,11 @@ class Settings(BaseSettings):
 
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440  # 24 hours
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
+
+    IMAGEKIT_PUBLIC_KEY: str | None = None
+    IMAGEKIT_PRIVATE_KEY: str | None = None
+    IMAGEKIT_URL_ENDPOINT: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=".env",

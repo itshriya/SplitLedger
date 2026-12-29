@@ -14,7 +14,7 @@ pydantic[email]>=2.10.0
 httpx>=0.28.0                # Used for Google OAuth2 & outgoing webhooks
 
 # Receipts & Media (Stage 5)
-imagekitio>=4.0.0
+imagekitio>=4.0.0,<5.0.0
 
 # Payments / UPI QR (Stage 6)
 qrcode[pil]>=8.0
