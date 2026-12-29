@@ -74,11 +74,13 @@ async def create_expense(
 
     # 4. Insert expense, splits, and idempotency record atomically in ONE transaction
     expense = Expense(
-        group_id=group_id,
-        paid_by=payer_id,
-        total_paise=payload.total_paise,
-        category=payload.category.upper(),
-    )
+    group_id=group_id,
+    paid_by=payer_id,
+    total_paise=payload.total_paise,
+    category=payload.category.upper(),
+    receipt_file_id=payload.receipt_file_id,
+    receipt_path=payload.receipt_path,
+)
     db.add(expense)
     await db.flush()  # Generates expense.id and created_at without committing yet
 
@@ -99,6 +101,8 @@ async def create_expense(
         total_paise=expense.total_paise,
         category=expense.category,
         created_at=expense.created_at,
+        receipt_file_id=expense.receipt_file_id,
+        receipt_path=expense.receipt_path,
         splits=[
             ExpenseSplitResponse(user_id=row.user_id, owed_paise=row.owed_paise)
             for row in split_rows
@@ -182,6 +186,8 @@ async def list_group_expenses(
             category=e.category,
             created_at=e.created_at,
             splits=splits_by_expense[e.id],
+            receipt_file_id=e.receipt_file_id,
+            receipt_path=e.receipt_path,
         )
         for e in expenses
     ]
